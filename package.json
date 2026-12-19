@@ -1,1 +1,24 @@
-{"name":"varni-studio","version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"tsc -b && vite build"},"dependencies":{"@tailwindcss/vite":"^4.0.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","html-to-image":"^1.11.11","jspdf":"^4.2.1","lucide-react":"^0.468.0","motion":"^12.0.0","react":"^19.0.0","react-dom":"^19.0.0","tailwindcss":"^4.0.0","typescript":"^5.7.0","vite":"^6.0.0"}}
+{
+  "name": "varni-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "test": "node src/quotation/state.test.mjs && node src/document/plan.test.mjs && node src/pdf/job.test.mjs && node src/bill/state.test.mjs && node src/presets/model.test.mjs"
+  },
+  "dependencies": {
+    "@formepdf/core": "^0.34.1",
+    "@formepdf/react": "^0.34.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}

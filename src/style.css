@@ -1,81 +1,829 @@
 @import "tailwindcss";
-@font-face{font-family:Gujarati;src:url("/assets/gujarati.ttf")}
-.pdf-page{position:relative;background:white;width:794px;height:1123px;margin-bottom:28px;box-shadow:0 8px 30px #18334a12;color:#0c1f43;overflow:visible;font-family:Arial,Gujarati,sans-serif}.pdf-head{height:112px;display:flex;align-items:center;padding:16px 42px;gap:14px;overflow-wrap:anywhere}.pdf-head img{width:100px;height:80px;object-fit:contain}.pdf-head>div{max-width:370px}.pdf-head strong{font-size:17px;display:block}.pdf-head small{display:block;color:#5c7086;font-size:11px;line-height:1.6;margin-top:7px}.pdf-head>span{margin-left:auto;min-width:110px;text-align:right;font-size:11px;color:#456383;line-height:1.8}.pdf-head b{color:#164ce4}.hero{display:block;width:100%;height:265px;object-fit:cover}.pdf-body{padding:0 48px}.panel-tag{position:relative;display:inline-block;top:-16px;background:#164ce4;color:white;padding:9px 19px;font-size:11px;font-weight:bold}.pdf-body>h1{font-size:32px;font-weight:750;letter-spacing:-.7px;line-height:1.2;margin:0 0 15px}.gujarati{font-family:Gujarati;font-size:13px;color:#5b7185;margin-bottom:22px}.customer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:13px;background:#f6f8fc;margin-bottom:20px;overflow-wrap:anywhere}.customer>span{font-size:9px;color:#637b91;letter-spacing:1px}.customer strong{font-size:14px}.customer small{font-size:11px;width:100%;color:#5b7185}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price-card{background:#eff4ff;padding:20px 18px;overflow-wrap:anywhere;min-height:174px}.price-card.featured{background:#164ce4;color:white}.price-card i{display:block;width:25px;height:4px;background:#164ce4;margin-bottom:13px}.price-card.featured i{background:#ffaf28}.price-card h3{font-size:17px;font-weight:bold;margin-bottom:14px}.price-card>strong{display:block;font-size:27px;letter-spacing:-.6px}.price-card p{font-size:12px;margin-top:16px;margin-bottom:7px}.price-card small{font-size:11px;line-height:1.5}.under-price{text-align:right;font-size:11px;color:#698096;margin:18px 0 30px}.terms{border-top:1px solid #d4dfe9;padding-top:24px}.terms h2{font-size:18px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.terms h2 span{font-size:13px;font-family:Gujarati}.term{display:flex;gap:15px;padding:13px 0;border-bottom:1px solid #dce5ee;align-items:flex-start}.term b{font-size:10px;color:#164ce4;margin-top:3px}.term p{font-size:12px;line-height:1.8;font-family:Gujarati,Arial;overflow-wrap:anywhere;margin:0}footer{position:absolute;bottom:0;left:0;width:100%;padding:23px 48px;background:#0c1f43;color:white;font-size:11px;display:flex;justify-content:space-between;gap:20px}.comparison-title{background:#0c1f43;color:white;padding:24px 48px;margin-bottom:22px}.comparison-title h1{font-size:30px;font-weight:bold;border-left:4px solid #ffaf28;padding-left:18px}.comparison-title p{font-size:13px;padding-left:22px;margin-top:9px;font-family:Gujarati}.pdf-page table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}.pdf-page th{color:#164ce4;padding:16px 9px;border-bottom:1px solid #164ce4;text-align:center;font-size:14px}.pdf-page th:first-child{text-align:left;width:29%}.pdf-page td{height:68px;padding:12px 10px;border-bottom:1px solid #d4dfe9;text-align:center;line-height:1.5;overflow-wrap:anywhere}.pdf-page td:first-child{text-align:left;color:#47627c;font-weight:600}.pdf-page th:nth-child(2),.pdf-page td:nth-child(2){background:#eff4ff}@layer base{
-*{box-sizing:border-box}
-body{@apply m-0 bg-slate-50 text-slate-800; font-family:Arial,Gujarati,sans-serif;font-size:16px}
-button{@apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-600;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}
-button:active{transform:scale(.97)}
-button:disabled{@apply cursor-not-allowed opacity-40}
-button:focus-visible,input:focus-visible,textarea:focus-visible{@apply outline-2 outline-offset-2 outline-blue-500}
-button.btn-primary{@apply border-blue-600 bg-blue-600 text-white shadow-sm}
-button.btn-quiet{@apply border-transparent bg-transparent}
-button.icon-danger{@apply shrink-0 border-transparent bg-transparent p-2 text-slate-400}
+
+@font-face {
+    font-family: Gujarati;
+    src: url("/assets/gujarati.ttf")
 }
-@media(hover:hover) and (pointer:fine){button:hover{background-color:#f1f5f9}button.btn-primary:hover{background-color:#1d4ed8}button.icon-danger:hover{color:#e11d48;background:#fff1f2}}
-@layer components{
-.studio-header{@apply sticky top-0 z-20; height:76px}
-.studio-layout{@apply grid;grid-template-columns:218px minmax(420px,1fr) minmax(360px,.95fr);height:calc(100dvh - 76px)}
-.workflow{@apply relative flex flex-col gap-1 border-r border-slate-200 bg-slate-50 px-3 py-7}
-.workflow-item{@apply justify-start gap-3 border-transparent bg-transparent px-3 py-3 text-sm text-slate-500;min-height:46px}
-.workflow-item.selected{@apply border-blue-100 bg-blue-50 text-blue-700}
-.rail-note{@apply absolute bottom-7 left-5 right-5 rounded-xl border border-slate-200 bg-white p-4 text-slate-500}
-.rail-note svg{@apply mb-3 text-emerald-600}
-.rail-note strong{@apply block text-xs font-medium text-slate-700}
-.rail-note p{@apply mt-2 text-xs leading-relaxed}
-.edit-pane{@apply flex min-w-0 flex-col border-r border-slate-200 bg-white}
-.editor-heading{@apply border-b border-slate-100 px-7 pt-7 pb-6}
-.editor-heading h1{@apply mt-3 text-2xl font-semibold tracking-tight text-slate-900}
-.editor-heading p{@apply mt-2 text-sm text-slate-500}
-.editor-scroll{@apply min-h-0 flex-1 overflow-y-auto px-7 py-6}
-.editor-bottom{@apply flex justify-between gap-3 border-t border-slate-200 bg-white px-7 py-4}
-.section-caption{@apply mb-5 flex items-center gap-2 text-sm font-semibold text-slate-700}
-.field{@apply mb-5 flex flex-col gap-2 text-sm font-medium text-slate-600}
-.field input{@apply w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-base font-normal text-slate-900 shadow-xs}
-.field input:focus{@apply border-blue-400 outline-2 outline-offset-0 outline-blue-100}
-.two{@apply grid grid-cols-2 gap-4}
-.editor h2{@apply text-base font-semibold text-slate-800}
-.hint{@apply mb-5 text-sm leading-relaxed text-slate-500}
-.plan-picker{@apply mb-6 grid grid-cols-2 gap-2}
-.plan-picker button{@apply flex-col items-start gap-2 rounded-xl px-4 py-3 text-left text-slate-800}
-.plan-picker button span{@apply text-xs font-normal text-slate-400}
-.plan-picker button.selected{@apply border-blue-400 bg-blue-50 text-blue-700 ring-1 ring-blue-400}
-.plan-picker button.selected span{@apply text-blue-600}
-.plan-picker button.add-plan{@apply flex-row items-center justify-center border-dashed text-slate-500}
-.form-card{@apply rounded-xl border border-slate-200 bg-white p-5}
-.term-editor{@apply mb-4 rounded-xl border border-slate-200 bg-white p-3}
-.term-editor textarea{@apply min-h-28 w-full resize-y rounded-lg border border-slate-200 p-3 text-sm leading-loose; font-family:Gujarati,Arial}
-.term-editor>div{@apply mt-2 flex justify-end gap-1}
-.term-editor button{@apply p-2}
-.upload{@apply mb-4 flex items-center gap-4 rounded-xl border border-dashed border-slate-300 p-4 text-sm}
-.upload img{@apply h-16 w-24 rounded-lg object-contain bg-slate-50}
-.upload input{@apply mt-2 block w-full text-xs text-slate-400}
-.upload span{@apply min-w-0}
-.matrix-scroll{@apply overflow-x-auto rounded-xl border border-slate-200}
-.edit-matrix{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
-.edit-matrix th{@apply border-b border-slate-200 bg-slate-50 p-3 text-left text-xs font-semibold text-slate-600;min-width:145px}
-.edit-matrix td{@apply border-b border-slate-100 p-1;min-width:145px}
-.edit-matrix td:first-child,.edit-matrix th:first-child{@apply sticky left-0 z-10 bg-slate-50}
-.edit-matrix td:last-child,.edit-matrix th:last-child{min-width:40px}
-.edit-matrix textarea{@apply block w-full resize-y rounded-md border border-transparent bg-transparent p-2 text-sm leading-relaxed text-slate-700;min-height:66px}
-.edit-matrix textarea:focus{@apply border-blue-300 bg-white outline-none ring-2 ring-blue-100}
-.preview{@apply flex min-w-0 flex-col bg-slate-100}
-.preview-toolbar{@apply flex min-h-16 items-center justify-between gap-2 border-b border-slate-200 px-5 py-3 text-xs font-medium text-slate-500}
-.preview-toolbar button{@apply border-transparent bg-transparent px-2 py-1.5 text-xs}
-.preview-count{@apply rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-400}
-.preview-scroll{@apply min-h-0 flex-1 overflow-auto py-6}
-.page-wrapper{width:794px;margin:0 auto;transform-origin:top left}
-.mobile-switch{display:none}
-.modal-backdrop{@apply fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-5;backdrop-filter:blur(3px)}
-.reset-dialog{@apply w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl}
-.reset-dialog h2{@apply text-xl font-semibold text-slate-900}
-.reset-dialog p{@apply mt-3 text-sm leading-relaxed text-slate-500}
-.notice,.undo-toast{@apply fixed bottom-5 left-1/2 z-50 flex max-w-[94vw] -translate-x-1/2 items-center gap-4 rounded-xl bg-slate-900 px-5 py-3 text-sm text-white shadow-xl}
-.undo-toast button,.notice button{@apply border-transparent bg-transparent px-2 py-1 text-blue-300}
+
+.pdf-page {
+    position: relative;
+    background: white;
+    width: 794px;
+    height: 1123px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px #18334a12;
+    color: #0c1f43;
+    overflow: visible;
+    font-family: Arial, Gujarati, sans-serif
 }
-.hero{height:230px}.term{padding:9px 0}.under-price{margin:14px 0 20px}.terms{padding-top:18px}.pdf-page td{height:54px;font-size:11.5px}.pdf-page{margin-bottom:32px}
-@media(min-width:1500px){.studio-layout{grid-template-columns:230px minmax(510px,.9fr) minmax(420px,1.1fr)}}
-@media(min-width:1000px) and (max-width:1199px){.studio-layout{grid-template-columns:72px minmax(420px,1fr) minmax(320px,.85fr)}.workflow{padding:20px 10px}.workflow-item{padding:12px;justify-content:center}.workflow-item span{display:none}}
-@media(max-width:999px){.studio-layout{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 176px)}.mobile-switch{display:flex;gap:8px;padding:10px 16px;background:white;border-bottom:1px solid #e2e8f0}.mobile-switch button{flex:1}.mobile-switch .selected{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}.workflow{flex-direction:row;padding:8px 12px;gap:5px;overflow-x:auto;min-height:48px;border-bottom:1px solid #e2e8f0;grid-row:1}.workflow-item{padding:8px 12px;white-space:nowrap;min-height:36px}.workflow-item span{font-size:12px}.workflow-item svg{width:15px}.studio-layout{display:flex;flex-direction:column}.edit-pane,.preview{flex:1;min-height:0}.mobile-hidden{display:none!important}.preview-toolbar{min-height:54px}.editor-heading{padding:20px 22px}.editor-scroll{padding:22px}.editor-bottom{padding:12px 22px}.preview-scroll{padding-top:20px}.studio-header{height:70px}.edit-matrix th,.edit-matrix td{min-width:140px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.edit-pane{min-height:0}.editor-heading,.editor-bottom{flex-shrink:0}.workflow-item{text-align:left;white-space:nowrap}.workflow-item span{font-size:13px}.studio-layout{min-height:0}
-.studio-layout{grid-template-rows:minmax(0,1fr)}.preview{min-height:0}
+
+.pdf-head {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    padding: 16px 42px;
+    gap: 14px;
+    overflow-wrap: anywhere
+}
+
+.pdf-head img {
+    width: 100px;
+    height: 80px;
+    object-fit: contain
+}
+
+.pdf-head>div {
+    max-width: 370px
+}
+
+.pdf-head strong {
+    font-size: 17px;
+    display: block
+}
+
+.pdf-head small {
+    display: block;
+    color: #5c7086;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 7px
+}
+
+.pdf-head>span {
+    margin-left: auto;
+    min-width: 110px;
+    text-align: right;
+    font-size: 11px;
+    color: #456383;
+    line-height: 1.8
+}
+
+.pdf-head b {
+    color: #164ce4
+}
+
+.hero {
+    display: block;
+    width: 100%;
+    height: 265px;
+    object-fit: cover
+}
+
+.pdf-body {
+    padding: 0 48px
+}
+
+.panel-tag {
+    position: relative;
+    display: inline-block;
+    top: -16px;
+    background: #164ce4;
+    color: white;
+    padding: 9px 19px;
+    font-size: 11px;
+    font-weight: bold
+}
+
+.pdf-body>h1 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    margin: 0 0 15px
+}
+
+.gujarati {
+    font-family: Gujarati;
+    font-size: 13px;
+    color: #5b7185;
+    margin-bottom: 22px
+}
+
+.customer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 13px;
+    background: #f6f8fc;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere
+}
+
+.customer>span {
+    font-size: 9px;
+    color: #637b91;
+    letter-spacing: 1px
+}
+
+.customer strong {
+    font-size: 14px
+}
+
+.customer small {
+    font-size: 11px;
+    width: 100%;
+    color: #5b7185
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.price-card {
+    background: #eff4ff;
+    padding: 20px 18px;
+    overflow-wrap: anywhere;
+    min-height: 174px
+}
+
+.price-card.featured {
+    background: #164ce4;
+    color: white
+}
+
+.price-card i {
+    display: block;
+    width: 25px;
+    height: 4px;
+    background: #164ce4;
+    margin-bottom: 13px
+}
+
+.price-card.featured i {
+    background: #ffaf28
+}
+
+.price-card h3 {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 14px
+}
+
+.price-card>strong {
+    display: block;
+    font-size: 27px;
+    letter-spacing: -.6px
+}
+
+.price-card p {
+    font-size: 12px;
+    margin-top: 16px;
+    margin-bottom: 7px
+}
+
+.price-card small {
+    font-size: 11px;
+    line-height: 1.5
+}
+
+.under-price {
+    text-align: right;
+    font-size: 11px;
+    color: #698096;
+    margin: 18px 0 30px
+}
+
+.terms {
+    border-top: 1px solid #d4dfe9;
+    padding-top: 24px
+}
+
+.terms h2 {
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px
+}
+
+.terms h2 span {
+    font-size: 13px;
+    font-family: Gujarati
+}
+
+.term {
+    display: flex;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #dce5ee;
+    align-items: flex-start
+}
+
+.term b {
+    font-size: 10px;
+    color: #164ce4;
+    margin-top: 3px
+}
+
+.term p {
+    font-size: 12px;
+    line-height: 1.8;
+    font-family: Gujarati, Arial;
+    overflow-wrap: anywhere;
+    margin: 0
+}
+
+footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 23px 48px;
+    background: #0c1f43;
+    color: white;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px
+}
+
+.comparison-title {
+    background: #0c1f43;
+    color: white;
+    padding: 24px 48px;
+    margin-bottom: 22px
+}
+
+.comparison-title h1 {
+    font-size: 30px;
+    font-weight: bold;
+    border-left: 4px solid #ffaf28;
+    padding-left: 18px
+}
+
+.comparison-title p {
+    font-size: 13px;
+    padding-left: 22px;
+    margin-top: 9px;
+    font-family: Gujarati
+}
+
+.pdf-page table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px
+}
+
+.pdf-page th {
+    color: #164ce4;
+    padding: 16px 9px;
+    border-bottom: 1px solid #164ce4;
+    text-align: center;
+    font-size: 14px
+}
+
+.pdf-page th:first-child {
+    text-align: left;
+    width: 29%
+}
+
+.pdf-page td {
+    height: 68px;
+    padding: 12px 10px;
+    border-bottom: 1px solid #d4dfe9;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere
+}
+
+.pdf-page td:first-child {
+    text-align: left;
+    color: #47627c;
+    font-weight: 600
+}
+
+.pdf-page th:nth-child(2),
+.pdf-page td:nth-child(2) {
+    background: #eff4ff
+}
+
+@layer base {
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        @apply m-0 bg-slate-50 text-slate-800;
+        font-family: Arial, Gujarati, sans-serif;
+        font-size: 16px
+    }
+
+    button {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-600;
+        cursor: pointer;
+        transition: transform 140ms cubic-bezier(.23, 1, .32, 1), background-color 140ms ease
+    }
+
+    button:active {
+        transform: scale(.97)
+    }
+
+    button:disabled {
+        @apply cursor-not-allowed opacity-40
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+        @apply outline-2 outline-offset-2 outline-blue-500
+    }
+
+    button.btn-primary {
+        @apply border-blue-600 bg-blue-600 text-white shadow-sm
+    }
+
+    button.btn-quiet {
+        @apply border-transparent bg-transparent
+    }
+
+    button.icon-danger {
+        @apply shrink-0 border-transparent bg-transparent p-2 text-slate-400
+    }
+}
+
+@media(hover:hover) and (pointer:fine) {
+    button:hover {
+        background-color: #f1f5f9
+    }
+
+    button.btn-primary:hover {
+        background-color: #1d4ed8
+    }
+
+    button.icon-danger:hover {
+        color: #e11d48;
+        background: #fff1f2
+    }
+}
+
+@layer components {
+    .studio-header {
+        @apply sticky top-0 z-20;
+        height: 76px
+    }
+
+    .studio-layout {
+        @apply grid;
+        grid-template-columns: 218px minmax(420px, 1fr) minmax(360px, .95fr);
+        height: calc(100dvh - 76px)
+    }
+
+    .workflow {
+        @apply relative flex flex-col gap-1 border-r border-slate-200 bg-slate-50 px-3 py-7
+    }
+
+    .workflow-item {
+        @apply justify-start gap-3 border-transparent bg-transparent px-3 py-3 text-sm text-slate-500;
+        min-height: 46px
+    }
+
+    .workflow-item.selected {
+        @apply border-blue-100 bg-blue-50 text-blue-700
+    }
+
+    .rail-note {
+        @apply absolute bottom-7 left-5 right-5 rounded-xl border border-slate-200 bg-white p-4 text-slate-500
+    }
+
+    .rail-note svg {
+        @apply mb-3 text-emerald-600
+    }
+
+    .rail-note strong {
+        @apply block text-xs font-medium text-slate-700
+    }
+
+    .rail-note p {
+        @apply mt-2 text-xs leading-relaxed
+    }
+
+    .edit-pane {
+        @apply flex min-w-0 flex-col border-r border-slate-200 bg-white
+    }
+
+    .editor-heading {
+        @apply border-b border-slate-100 px-7 pt-7 pb-6
+    }
+
+    .editor-heading h1 {
+        @apply mt-3 text-2xl font-semibold tracking-tight text-slate-900
+    }
+
+    .editor-heading p {
+        @apply mt-2 text-sm text-slate-500
+    }
+
+    .editor-scroll {
+        @apply min-h-0 flex-1 overflow-y-auto px-7 py-6
+    }
+
+    .editor-bottom {
+        @apply flex justify-between gap-3 border-t border-slate-200 bg-white px-7 py-4
+    }
+
+    .section-caption {
+        @apply mb-5 flex items-center gap-2 text-sm font-semibold text-slate-700
+    }
+
+    .field {
+        @apply mb-5 flex flex-col gap-2 text-sm font-medium text-slate-600
+    }
+
+    .field input {
+        @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-base font-normal text-slate-900 shadow-xs
+    }
+
+    .field input:focus {
+        @apply border-blue-400 outline-2 outline-offset-0 outline-blue-100
+    }
+
+    .two {
+        @apply grid grid-cols-2 gap-4
+    }
+
+    .editor h2 {
+        @apply text-base font-semibold text-slate-800
+    }
+
+    .hint {
+        @apply mb-5 text-sm leading-relaxed text-slate-500
+    }
+
+    .plan-picker {
+        @apply mb-6 grid grid-cols-2 gap-2
+    }
+
+    .plan-picker button {
+        @apply flex-col items-start gap-2 rounded-xl px-4 py-3 text-left text-slate-800
+    }
+
+    .plan-picker button span {
+        @apply text-xs font-normal text-slate-400
+    }
+
+    .plan-picker button.selected {
+        @apply border-blue-400 bg-blue-50 text-blue-700 ring-1 ring-blue-400
+    }
+
+    .plan-picker button.selected span {
+        @apply text-blue-600
+    }
+
+    .plan-picker button.add-plan {
+        @apply flex-row items-center justify-center border-dashed text-slate-500
+    }
+
+    .form-card {
+        @apply rounded-xl border border-slate-200 bg-white p-5
+    }
+
+    .term-editor {
+        @apply mb-4 rounded-xl border border-slate-200 bg-white p-3
+    }
+
+    .term-editor textarea {
+        @apply min-h-28 w-full resize-y rounded-lg border border-slate-200 p-3 text-sm leading-loose;
+        font-family: Gujarati, Arial
+    }
+
+    .term-editor>div {
+        @apply mt-2 flex justify-end gap-1
+    }
+
+    .term-editor button {
+        @apply p-2
+    }
+
+    .upload {
+        @apply mb-4 flex items-center gap-4 rounded-xl border border-dashed border-slate-300 p-4 text-sm
+    }
+
+    .upload img {
+        @apply h-16 w-24 rounded-lg object-contain bg-slate-50
+    }
+
+    .upload input {
+        @apply mt-2 block w-full text-xs text-slate-400
+    }
+
+    .upload span {
+        @apply min-w-0
+    }
+
+    .matrix-scroll {
+        @apply overflow-x-auto rounded-xl border border-slate-200
+    }
+
+    .edit-matrix {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        font-size: 14px
+    }
+
+    .edit-matrix th {
+        @apply border-b border-slate-200 bg-slate-50 p-3 text-left text-xs font-semibold text-slate-600;
+        min-width: 145px
+    }
+
+    .edit-matrix td {
+        @apply border-b border-slate-100 p-1;
+        min-width: 145px
+    }
+
+    .edit-matrix td:first-child,
+    .edit-matrix th:first-child {
+        @apply sticky left-0 z-10 bg-slate-50
+    }
+
+    .edit-matrix td:last-child, .edit-matrix th:last-child {
+        min-width: 40px
+    }
+
+    .edit-matrix textarea {
+        @apply block w-full resize-y rounded-md border border-transparent bg-transparent p-2 text-sm leading-relaxed text-slate-700;
+        min-height: 66px
+    }
+
+    .edit-matrix textarea:focus {
+        @apply border-blue-300 bg-white outline-none ring-2 ring-blue-100
+    }
+
+    .preview {
+        @apply flex min-w-0 flex-col bg-slate-100
+    }
+
+    .preview-toolbar {
+        @apply flex min-h-16 items-center justify-between gap-2 border-b border-slate-200 px-5 py-3 text-xs font-medium text-slate-500
+    }
+
+    .preview-toolbar button {
+        @apply border-transparent bg-transparent px-2 py-1.5 text-xs
+    }
+
+    .preview-count {
+        @apply rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-400
+    }
+
+    .preview-scroll {
+        @apply min-h-0 flex-1 overflow-auto py-6
+    }
+
+    .page-wrapper {
+        width: 794px;
+        margin: 0 auto;
+        transform-origin: top left
+    }
+
+    .mobile-switch {
+        display: none
+    }
+
+    .modal-backdrop {
+        @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-5;
+        backdrop-filter: blur(3px)
+    }
+
+    .reset-dialog {
+        @apply w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl
+    }
+
+    .reset-dialog h2 {
+        @apply text-xl font-semibold text-slate-900
+    }
+
+    .reset-dialog p {
+        @apply mt-3 text-sm leading-relaxed text-slate-500
+    }
+
+    .notice, .undo-toast {
+        @apply fixed bottom-5 left-1/2 z-50 flex max-w-[94vw] -translate-x-1/2 items-center gap-4 rounded-xl bg-slate-900 px-5 py-3 text-sm text-white shadow-xl
+    }
+
+    .undo-toast button, .notice button {
+        @apply border-transparent bg-transparent px-2 py-1 text-blue-300
+    }
+}
+
+.hero {
+    height: 230px
+}
+
+.term {
+    padding: 9px 0
+}
+
+.under-price {
+    margin: 14px 0 20px
+}
+
+.terms {
+    padding-top: 18px
+}
+
+.pdf-page td {
+    height: 54px;
+    font-size: 11.5px
+}
+
+.pdf-page {
+    margin-bottom: 32px
+}
+
+@media(min-width:1500px) {
+    .studio-layout {
+        grid-template-columns: 230px minmax(510px, .9fr) minmax(420px, 1.1fr)
+    }
+}
+
+@media(min-width:1000px) and (max-width:1199px) {
+    .studio-layout {
+        grid-template-columns: 72px minmax(420px, 1fr) minmax(320px, .85fr)
+    }
+
+    .workflow {
+        padding: 20px 10px
+    }
+
+    .workflow-item {
+        padding: 12px;
+        justify-content: center
+    }
+
+    .workflow-item span {
+        display: none
+    }
+}
+
+@media(max-width:999px) {
+    .studio-layout {
+        grid-template-columns: minmax(0, 1fr);
+        height: calc(100dvh - 176px)
+    }
+
+    .mobile-switch {
+        display: flex;
+        gap: 8px;
+        padding: 10px 16px;
+        background: white;
+        border-bottom: 1px solid #e2e8f0
+    }
+
+    .mobile-switch button {
+        flex: 1
+    }
+
+    .mobile-switch .selected {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe
+    }
+
+    .workflow {
+        flex-direction: row;
+        padding: 8px 12px;
+        gap: 5px;
+        overflow-x: auto;
+        min-height: 48px;
+        border-bottom: 1px solid #e2e8f0;
+        grid-row: 1
+    }
+
+    .workflow-item {
+        padding: 8px 12px;
+        white-space: nowrap;
+        min-height: 36px
+    }
+
+    .workflow-item span {
+        font-size: 12px
+    }
+
+    .workflow-item svg {
+        width: 15px
+    }
+
+    .studio-layout {
+        display: flex;
+        flex-direction: column
+    }
+
+    .edit-pane,
+    .preview {
+        flex: 1;
+        min-height: 0
+    }
+
+    .mobile-hidden {
+        display: none !important
+    }
+
+    .preview-toolbar {
+        min-height: 54px
+    }
+
+    .editor-heading {
+        padding: 20px 22px
+    }
+
+    .editor-scroll {
+        padding: 22px
+    }
+
+    .editor-bottom {
+        padding: 12px 22px
+    }
+
+    .preview-scroll {
+        padding-top: 20px
+    }
+
+    .studio-header {
+        height: 70px
+    }
+
+    .edit-matrix th,
+    .edit-matrix td {
+        min-width: 140px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+.edit-pane {
+    min-height: 0
+}
+
+.editor-heading,
+.editor-bottom {
+    flex-shrink: 0
+}
+
+.workflow-item {
+    text-align: left;
+    white-space: nowrap
+}
+
+.workflow-item span {
+    font-size: 13px
+}
+
+.studio-layout {
+    min-height: 0
+}
+
+.studio-layout {
+    grid-template-rows: minmax(0, 1fr)
+}
+
+.preview {
+    min-height: 0
+}.native-pdf-pages{display:flex;flex-direction:column;align-items:center;gap:28px;width:max-content;min-width:100%;padding:0 24px 24px}
+.native-pdf-page{margin:0;flex-shrink:0;background:white;box-shadow:0 8px 30px #18334a12}
+.native-pdf-page canvas{display:block;background:white}
+.pdf-preview-message{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:300px;padding:32px;text-align:center;color:#64748b;font-size:14px}
+.preset-dialog{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid #e2e8f0;border-radius:20px;background:white;color:#172438;box-shadow:0 24px 80px #0f172a30;overflow-y:auto}
+.preset-dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
+.preset-dialog header{position:sticky;top:0;z-index:2;background:white}
+.preset-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 24px 24px;max-height:52dvh;overflow-y:auto}
+.preset-library>div:only-child{grid-column:1/-1}
+.preset-dialog-footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-top:1px solid #e2e8f0;background:white;width:auto;left:auto;color:inherit;font-size:14px}
+@media(max-width:600px){.preset-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 32px);border-radius:16px}.preset-library{grid-template-columns:1fr;max-height:52dvh;padding:0 20px 20px}.preset-dialog header{padding:20px}.preset-dialog-footer{padding:14px 20px}}
+
+/* A single viewport shell keeps browser scrolling out of the editing workspace. */
+html,body{height:100%;overflow:hidden}
+#root{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.studio-header,.mobile-switch{flex-shrink:0}
+.studio-layout{flex:1;min-height:0;height:auto;overflow:hidden}
+.workflow{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.edit-pane,.preview{min-height:0;overflow:hidden}
+.editor-scroll,.preview-scroll{overscroll-behavior:contain;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
+.editor-bottom{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.preview-toolbar{flex-shrink:0}
+.preset-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.preset-dialog>header,.preset-dialog>footer{position:static;flex-shrink:0}
+.preset-dialog>.flex{flex-shrink:0}
+.preset-library{min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.preset-dialog>form{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.preset-dialog>.px-6{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:999px){
+ .studio-layout{height:auto}
+ .workflow{flex-shrink:0;min-height:53px;overflow-y:hidden;overscroll-behavior-x:contain}
+ .workflow-item{flex-shrink:0}
+ .editor-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:550px) and (max-width:999px){
+ .editor-heading{padding:12px 20px}
+ .editor-heading h1{margin-top:6px;font-size:20px}
+ .editor-heading p{display:none}
+ .studio-header{height:60px}
+ .mobile-switch{padding-top:6px;padding-bottom:6px}
+}
