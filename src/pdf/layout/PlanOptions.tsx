@@ -28,7 +28,7 @@ export function PlanOptions({
         <View
           style={{
             backgroundColor: t.blue,
-            width: 100.5,
+            width: Math.min(t.content, Math.max(120, 105 + draft.panels.trim().length * 5)),
             marginTop: -12,
             paddingHorizontal: 14.25,
             paddingVertical: 6.75,
@@ -38,7 +38,7 @@ export function PlanOptions({
           <NativeText
             style={{ fontSize: 8.25, fontWeight: 700, color: "#ffffff" }}
           >
-            {draft.panels}-PANEL SYSTEM
+            {draft.panels.trim()}-PANEL SYSTEM
           </NativeText>
         </View>
         )}
