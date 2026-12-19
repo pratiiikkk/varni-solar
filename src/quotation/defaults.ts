@@ -2,19 +2,16 @@ export const originalPlans = [
   {
     name: "Premium",
     price: "14511.64",
-    service: "0",
     description: "VARNI · Copper · High flow",
   },
   {
     name: "Eco",
     price: "12116.24",
-    service: "1 year",
     description: "VARNI · Copper · Less flow",
   },
   {
     name: "Medium",
     price: "10499.64",
-    service: "3 months",
     description: "VARNI · Aluminum · Mini",
   },
 ];

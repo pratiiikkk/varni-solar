@@ -2,20 +2,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createQuotation, quotationReducer } from "../quotation/state.ts";
 import { planDocument } from "./plan.ts";
-test("default document has pricing then comparison with linked free service", () => {
+test("default document has pricing then comparison without free service", () => {
   const d = createQuotation().draft,
     p = planDocument(d);
   assert.deepEqual(
     p.map((p) => p.kind),
     ["plans", "comparison"],
   );
-  assert.equal(p[1].rows.length, 13);
-  assert.deepEqual(p[1].rows.at(-1), [
-    "Free service",
-    "None",
-    "1 year",
-    "3 months",
-  ]);
+  assert.equal(p[1].rows.length, 12);
+  assert.deepEqual(p[1].rows, d.rows);
+  assert.equal(p[1].rows.some((row) => row[0] === "Free service"), false);
+  const restored = createQuotation({ ...d, plans: d.plans.map((plan) => ({ ...plan, service: "1 year" })) });
+  assert.equal("service" in restored.draft.plans[0], false);
 });
 test("fourth plan adds a pricing page and a separate comparison group", () => {
   const d = quotationReducer(createQuotation(), { type: "planAdded" }).draft,
@@ -29,6 +27,7 @@ test("fourth plan adds a pricing page and a separate comparison group", () => {
 });
 test("field and term overflow create ordered continuation pages without mutating the draft", () => {
   let q = createQuotation();
+  q = quotationReducer(q, { type: "fieldAdded" });
   q = quotationReducer(q, { type: "fieldAdded" });
   q.draft.terms.push(...Array(9).fill("Additional term"));
   const before = JSON.stringify(q.draft),

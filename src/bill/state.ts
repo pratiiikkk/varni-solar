@@ -110,9 +110,8 @@ export function billReducer(bill: BillDraft, action: BillAction): BillDraft {
       const item = {
         description:
           plan.name +
-          " solar cleaning system - " +
-          action.quotation.panels +
-          " panels",
+          " solar cleaning system" +
+          (action.quotation.panels.trim() ? " - " + action.quotation.panels + " panels" : ""),
         quantity: "1",
         rate: plan.price,
       };

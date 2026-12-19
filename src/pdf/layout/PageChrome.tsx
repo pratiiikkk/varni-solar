@@ -111,6 +111,7 @@ export function DocumentDetails({
       >
         {new Date(draft.date + "T12:00:00").toLocaleDateString("en-IN")}
       </Text>
+      {draft.panels.trim() && (
       <Text
         style={{
           fontSize: 8.25,
@@ -121,6 +122,7 @@ export function DocumentDetails({
       >
         {draft.panels} panels
       </Text>
+      )}
     </View>
   );
 }

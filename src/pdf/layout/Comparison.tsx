@@ -41,7 +41,7 @@ export function Comparison({
             marginLeft: 16.5,
           }}
         >
-          સાધનો, ગેરંટી અને મફત સર્વિસની સરખામણી
+          સાધનો અને ગેરંટીની સરખામણી
         </NativeText>
       </View>
       <View style={{ paddingHorizontal: t.inset }}>

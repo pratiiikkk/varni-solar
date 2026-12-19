@@ -3,7 +3,7 @@ import { Text } from "../pdfcn/text";
 import type { Draft } from "../../quotation/state";
 import type { Brand } from "../../branding/useBranding";
 import type { DocumentPage } from "../../document/plan";
-import { money, serviceText } from "../../document/format";
+import { money } from "../../document/format";
 import { Terms } from "./Terms";
 import { theme as t } from "./theme";
 export function PlanOptions({
@@ -24,6 +24,7 @@ export function PlanOptions({
         alt="Solar sprinkler cleaning"
       />
       <View style={{ paddingHorizontal: t.inset }}>
+        {draft.panels.trim() && (
         <View
           style={{
             backgroundColor: t.blue,
@@ -40,6 +41,7 @@ export function PlanOptions({
             {draft.panels}-PANEL SYSTEM
           </NativeText>
         </View>
+        )}
         <Text
           noMargin
           weight="bold"
@@ -157,16 +159,6 @@ export function PlanOptions({
                 >
                   {money(p.price)}
                 </Text>
-                {/* <NativeText
-                  style={{
-                    fontSize: 9,
-                    color,
-                    marginTop: 12,
-                    marginBottom: 5.25,
-                  }}
-                >
-                  {serviceText(p.service)}
-                </NativeText> */}
                 <NativeText
                   style={{
                     fontSize: 8.25,

@@ -296,7 +296,7 @@ export function PresetManager({
                       {draft.panels} panels · {draft.plans.length} plans
                     </div>
                     <p className="text-xs leading-relaxed text-slate-500">
-                      Includes prices, equipment, service durations and terms.
+                      Includes prices, equipment and terms.
                       Customer details and date are excluded.
                     </p>
                   </div>

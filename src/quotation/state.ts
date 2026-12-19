@@ -8,7 +8,6 @@ import {
 export type Plan = {
   name: string;
   price: string;
-  service: string;
   description: string;
 };
 export type Customer = {
@@ -125,7 +124,6 @@ export function createQuotation(
           return {
             name: text(v.name, "Untitled plan"),
             price: text(v.price, "0"),
-            service: text(v.service, "0"),
             description: text(v.description),
           };
         })
@@ -195,7 +193,7 @@ export function quotationReducer(
         ...change({
           plans: [
             ...draft.plans,
-            { name: "New plan", price: "0", service: "0", description: "" },
+            { name: "New plan", price: "0", description: "" },
           ],
           rows: draft.rows.map((r) => [...r, ""]),
         }),

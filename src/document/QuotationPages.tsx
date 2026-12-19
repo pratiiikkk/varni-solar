@@ -1,6 +1,6 @@
 import type { Draft } from "../quotation/state";
 import type { Brand } from "../branding/useBranding";
-import { money, serviceText } from "./format";
+import { money } from "./format";
 import { planDocument } from "./plan";
 
 export function QuotationPages({
@@ -34,7 +34,7 @@ export function QuotationPages({
                   : ""}
               </b>
               <br />
-              {panels} panels
+              {panels.trim() ? `${panels} panels` : ""}
             </span>
           </div>
           {page.kind === "plans" && (
@@ -45,7 +45,7 @@ export function QuotationPages({
                 alt="Solar sprinkler cleaning"
               />
               <div className="pdf-body">
-                <span className="panel-tag">{panels}-PANEL SYSTEM</span>
+                {panels.trim() && <span className="panel-tag">{panels}-PANEL SYSTEM</span>}
                 <h1>Automatic solar panel cleaning</h1>
                 <p className="gujarati">
                   દરેક પેનલ માટે એક ફુવારો. ડિજિટલ ટાઇમરથી સફાઈનો સમય નક્કી કરો.
@@ -97,7 +97,7 @@ export function QuotationPages({
             <>
               <div className="comparison-title">
                 <h1>Plan comparison</h1>
-                <p>સાધનો, ગેરંટી અને મફત સર્વિસની સરખામણી</p>
+                <p>સાધનો અને ગેરંટીની સરખામણી</p>
               </div>
               <div className="pdf-body">
                 <table>

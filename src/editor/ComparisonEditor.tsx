@@ -78,10 +78,6 @@ export function ComparisonEditor({ quotation, dispatch }: EditorProps) {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-slate-500 mt-4">
-        Free service is linked to each plan and appears automatically in the
-        PDF.
-      </p>
     </>
   );
 }

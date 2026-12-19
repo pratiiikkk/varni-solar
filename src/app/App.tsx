@@ -8,6 +8,7 @@ import {
   Eye,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   Receipt,
   List,
   Wallet,
@@ -103,13 +104,16 @@ export function App() {
   return (
     <>
       <header className="studio-header flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 lg:px-7">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3 text-slate-900">
+        <div className="flex min-w-0 items-center gap-3 text-slate-900">
           <img
-            className="h-11 w-12 sm:w-16 object-contain"
+            className="h-11 w-12 shrink-0 object-contain sm:w-14"
             src={brand.logo}
-            alt="Varni logo"
+            alt={brand.name + " logo"}
           />
-          <div>
+          <span className="hidden max-w-52 truncate text-sm font-semibold leading-5 text-slate-800 lg:block">
+            {brand.name}
+          </span>
+          <div className="relative min-w-0 sm:border-l sm:border-slate-200 sm:pl-4">
             <label className="sr-only" htmlFor="document-type">
               Document type
             </label>
@@ -125,14 +129,16 @@ export function App() {
                   localStorage.setItem("varni-document-mode", value);
                 } catch {}
               }}
-              className="max-w-28 sm:max-w-40 rounded-lg border border-slate-200 bg-white p-2 text-sm font-semibold"
+              className="h-10 w-28 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-slate-50 py-2 pl-3 pr-9 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-36"
             >
               <option value="quotation">Quotation</option>
               <option value="bill">Bill</option>
             </select>
-            <span className="hidden sm:block mt-1 text-xs font-normal text-slate-500">
-              Varni Solar Cleaning Services
-            </span>
+            <ChevronDown
+              aria-hidden="true"
+              size={16}
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+            />
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">

@@ -32,15 +32,7 @@ export function planDocument(draft: Draft): DocumentPage[] {
   split(draft.terms.slice(4), 8).forEach((terms, i) =>
     pages.push({ kind: "terms", terms, start: 5 + i * 8, number: i + 1 }),
   );
-  const rows = [
-    ...draft.rows,
-    [
-      "Free service",
-      ...draft.plans.map((p) =>
-        p.service.trim() === "0" ? "None" : p.service,
-      ),
-    ],
-  ];
+  const rows = draft.rows;
   groups.forEach((plans) =>
     split(rows, 13).forEach((rows) =>
       pages.push({ kind: "comparison", plans, rows, number: pages.length + 1 }),

@@ -64,7 +64,6 @@ export function PlansEditor({ quotation, dispatch }: EditorProps) {
                     {
                       name: "Plan name",
                       price: "Final price (₹)",
-                      service: "Free service duration",
                       description: "Short description",
                     }[k]!
                   }
@@ -81,7 +80,7 @@ export function PlansEditor({ quotation, dispatch }: EditorProps) {
                 />
               ))}
               <p className="text-xs text-slate-500">
-                Enter 0 for no free service. Prices are entered manually.
+                Prices are entered manually.
               </p>
               <button
                 className="mt-5"
